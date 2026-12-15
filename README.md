@@ -13,6 +13,7 @@ Production-ready Django 5 backend for an ESP32-S3 voice-interactive robot (128x6
   - `ai_pipeline.py`: Generates structured JSON (`reply_text`, `mood`, `curiosity`) using the device's `system_prompt` and last 10 `ChatMessage` records.
   - `tts_service.py`: Synthesizes speech with `edge-tts` (`ar-EG-SalmaNeural` default) and transcodes via `pydub` + `ffmpeg` to ESP32-ready 16kHz, 16-bit, Mono PCM WAV under `media/chats/`.
 - **API Docs:** Interactive OpenAPI/Swagger UI at `/api/docs/` (`drf-spectacular`).
+- **Frontend Blueprint:** Complete Flutter UI/UX style guide, screen-by-screen architecture, and feature specification in [FRONTEND_README.md](FRONTEND_README.md).
 
 ---
 
