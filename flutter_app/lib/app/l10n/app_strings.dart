@@ -16,10 +16,59 @@ class AppStrings {
   // Brand & Navigation
   String get appName => isArabic ? 'اللابورت' : 'ALLABORT';
   String get appSubtitle => isArabic ? 'مساعد الروبوت الذكي' : 'AI Companion Robot';
+  String get navCockpit => isArabic ? 'لوحة التحكم' : 'Cockpit';
   String get navDevices => isArabic ? 'الأجهزة' : 'Devices';
   String get navChat => isArabic ? 'المحادثة' : 'Chat';
   String get navCommands => isArabic ? 'الأوامر' : 'Commands';
   String get navEvents => isArabic ? 'الأحداث' : 'Events';
+
+  // Cockpit / Dashboard Page (Page 02 — FE3)
+  String get cockpitTitle => isArabic ? 'لوحة التحكم' : 'Robot cockpit';
+  String cockpitSubtitle(String deviceName) => isArabic
+      ? '$deviceName · التحكم المباشر في الروبوت'
+      : '$deviceName · live hardware control';
+  String get pingAction => isArabic ? 'فحص' : 'Ping';
+  String get eyeExpressionTitle =>
+      isArabic ? 'تعبيرات العين' : 'Eye expression';
+  String get activeBadge => isArabic ? 'نشط' : 'ACTIVE';
+  String get curiosityModeTitle => isArabic ? 'وضع الفضول' : 'Curiosity mode';
+  String get quickSpeakTitle => isArabic ? 'تحدث سريعاً' : 'Quick speak';
+  String get quickSpeakHint =>
+      isArabic ? 'خلّي الروبوت يتكلم...' : 'Make robot say...';
+  String get speakNow => isArabic ? 'تحدّث الآن' : 'Speak now';
+  String get buzzerSoundboardTitle =>
+      isArabic ? 'لوحة أصوات الـ Buzzer' : 'Buzzer soundboard';
+  String get happyChime => isArabic ? 'نغمة سعيدة' : 'Happy chime';
+  String get quickBeep => isArabic ? 'صفارة سريعة' : 'Quick beep';
+  String get alertTone => isArabic ? 'تنبيه' : 'Alert';
+  String get lowBoop => isArabic ? 'صوت منخفض' : 'Low boop';
+  String get customToneTitle => isArabic ? 'نغمة مخصصة' : 'Custom tone';
+  String get frequencyLabel => isArabic ? 'التردد' : 'Frequency';
+  String get durationLabel => isArabic ? 'المدة' : 'Duration';
+  String get playTone => isArabic ? 'تشغيل النغمة' : 'Play tone';
+  String get hardwareSectionTitle => isArabic ? 'الهاردوير' : 'Hardware';
+  String get speakerVolumeLabel =>
+      isArabic ? 'مستوى السماعة' : 'Speaker volume';
+  String get syncConfigAction => isArabic ? 'مزامنة الإعدادات' : 'Sync config';
+  String get rebootAction => isArabic ? 'إعادة تشغيل' : 'Reboot';
+  String get rebootConfirmTitle =>
+      isArabic ? 'إعادة تشغيل الروبوت؟' : 'Reboot ESP32 robot?';
+  String get rebootConfirmBody => isArabic
+      ? 'سيؤدي هذا إلى إعادة تشغيل شريحة ESP32 مؤقتاً وانقطاع الاتصال لعدة ثوانٍ.'
+      : 'This reboots the physical ESP32 microcontroller and briefly disconnects the robot.';
+  String get offlineQueueBanner => isArabic
+      ? 'الروبوت غير متصل حالياً — ستُحفظ الأوامر في الطابور (Pending) حتى يتصل.'
+      : 'Device offline — commands will queue as Pending for ESP32 pickup.';
+  String get cmdFeedbackSending => isArabic ? 'جارٍ الإرسال...' : 'Sending...';
+  String get cmdFeedbackSent => isArabic ? 'تم الإرسال' : 'Command sent';
+  String get cmdFeedbackPending =>
+      isArabic ? 'في الطابور (Pending)' : 'Queued · Pending';
+  String get cmdFeedbackAck =>
+      isArabic ? 'تأكيد الروبوت · ACK ✓' : 'Command ACK ✓';
+  String get cmdFeedbackFailed => isArabic ? 'فشل التنفيذ' : 'Command failed';
+  List<String> get quickSpeakPhrases => isArabic
+      ? const ['أهلاً يا بطل!', 'أنا جاهز', 'صباح الفل!']
+      : const ['صباح الفل يا صاحبي!', 'أهلاً يا بطل!', 'أنا جاهز'];
 
   // Common
   String get cancel => isArabic ? 'إلغاء' : 'Cancel';

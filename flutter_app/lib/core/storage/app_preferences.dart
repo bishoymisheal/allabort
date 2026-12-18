@@ -24,11 +24,15 @@ class AppPreferencesState {
   Locale get locale => Locale(localeCode);
 
   String get normalizedBaseUrl {
-    final trimmed = baseUrl.trim();
+    var trimmed = baseUrl.trim();
     if (trimmed.isEmpty) return defaultBaseUrl;
-    return trimmed.endsWith('/')
-        ? trimmed.substring(0, trimmed.length - 1)
-        : trimmed;
+    trimmed = trimmed.replaceAll(RegExp(r'/+$'), '');
+    if (trimmed.endsWith('/api/v1')) {
+      trimmed = trimmed.substring(0, trimmed.length - '/api/v1'.length);
+    } else if (trimmed.endsWith('/api')) {
+      trimmed = trimmed.substring(0, trimmed.length - '/api'.length);
+    }
+    return trimmed;
   }
 
   /// Normalizes relative `/media/...` URLs against the configured backend origin.

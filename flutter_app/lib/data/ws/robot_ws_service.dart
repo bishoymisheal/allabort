@@ -162,6 +162,31 @@ class RobotWebSocketNotifier extends StateNotifier<RobotWsState> {
     state = const RobotWsState(status: WsConnectionStatus.disconnected);
   }
 
+  /// Sends a JSON control frame over `/ws/app/<device_id>/`.
+  /// Returns `true` if sent over an active socket, `false` if caller should use REST fallback.
+  bool sendFrame(Map<String, dynamic> frame) {
+    if (_channel == null || state.status != WsConnectionStatus.connected) {
+      return false;
+    }
+    try {
+      _channel!.sink.add(jsonEncode(frame));
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  /// Re-establishes the socket when returning from background (`AppLifecycleState.resumed`).
+  void ensureConnected() {
+    final activeId = _ref.read(appPreferencesProvider).activeDeviceId;
+    if (activeId == null || activeId.isEmpty) return;
+    if (state.status == WsConnectionStatus.disconnected ||
+        state.status == WsConnectionStatus.reconnecting ||
+        state.deviceId != activeId) {
+      connect(activeId);
+    }
+  }
+
   void _teardown() {
     _reconnectTimer?.cancel();
     _reconnectTimer = null;

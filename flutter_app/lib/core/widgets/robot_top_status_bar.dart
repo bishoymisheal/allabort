@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../app/l10n/app_strings.dart';
 import '../../data/models/robot_device.dart';
 import '../../data/ws/robot_ws_service.dart';
+import '../../features/dashboard/controllers/dashboard_controller.dart';
 import '../../features/devices/controllers/devices_controller.dart';
 import '../storage/app_preferences.dart';
 import '../theme/app_tokens.dart';
@@ -31,6 +32,9 @@ class RobotTopStatusBar extends ConsumerWidget {
     final prefs = ref.watch(appPreferencesProvider);
     final devicesState = ref.watch(devicesControllerProvider);
     final wsState = ref.watch(robotWsProvider);
+    final pingMs = ref.watch(
+      dashboardControllerProvider.select((s) => s.lastPingMs),
+    );
 
     final activeId = prefs.activeDeviceId;
     RobotDevice? activeDevice;
@@ -176,6 +180,13 @@ class RobotTopStatusBar extends ConsumerWidget {
                     label: wsLabel,
                     color: wsColor,
                   ),
+                  if (pingMs != null) ...[
+                    const SizedBox(width: 6),
+                    _StatusChip(
+                      label: '$pingMs ms',
+                      color: colors.accentSecondary,
+                    ),
+                  ],
                 ],
               ],
             ),
