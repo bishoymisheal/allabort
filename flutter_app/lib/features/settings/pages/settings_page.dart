@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:just_audio/just_audio.dart';
 
 import '../../../app/l10n/app_strings.dart';
 import '../../../core/storage/app_preferences.dart';
@@ -32,6 +33,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
   final _nameController = TextEditingController();
   final _promptController = TextEditingController();
   final _customVoiceController = TextEditingController();
+  AudioPlayer? _audioPlayer;
 
   String _selectedVoiceDropdown = VoicePresets.defaultVoice;
   double _volume = 80;
@@ -42,6 +44,7 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
 
   @override
   void dispose() {
+    _audioPlayer?.dispose();
     _nameController.dispose();
     _promptController.dispose();
     _customVoiceController.dispose();
@@ -117,14 +120,26 @@ class _SettingsPageState extends ConsumerState<SettingsPage> {
     final s = AppStrings.of(context);
     HapticFeedback.lightImpact();
     try {
-      await ref.read(settingsControllerProvider.notifier).testVoice(
-            deviceId: device.deviceId,
-            sampleText: s.testVoiceSample,
-          );
+      final audioUrl =
+          await ref.read(settingsControllerProvider.notifier).testVoice(
+                deviceId: device.deviceId,
+                sampleText: s.testVoiceSample,
+                voice: _effectiveVoice,
+              );
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(content: Text(s.testVoiceSent)),
         );
+      }
+      if (audioUrl != null && audioUrl.isNotEmpty) {
+        try {
+          _audioPlayer ??= AudioPlayer();
+          await _audioPlayer!.setVolume((_volume / 100.0).clamp(0.0, 1.0));
+          await _audioPlayer!.setUrl(audioUrl);
+          await _audioPlayer!.play();
+        } catch (_) {
+          // Ignore local playback failures if platform audio output is unavailable
+        }
       }
     } catch (e) {
       if (mounted) {

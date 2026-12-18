@@ -13,7 +13,7 @@ class AppPreferencesState {
     this.autoReconnect = true,
   });
 
-  static const String defaultBaseUrl = 'http://192.168.1.50:8000';
+  static const String defaultBaseUrl = 'http://127.0.0.1:8000';
 
   final String baseUrl;
   final String? activeDeviceId;
@@ -31,11 +31,21 @@ class AppPreferencesState {
         : trimmed;
   }
 
+  /// Normalizes relative `/media/...` URLs against the configured backend origin.
+  String resolveMediaUrl(String rawUrl) {
+    final trimmed = rawUrl.trim();
+    if (trimmed.isEmpty) return '';
+    if (trimmed.startsWith('http://') || trimmed.startsWith('https://')) {
+      return trimmed;
+    }
+    return Uri.parse('$normalizedBaseUrl/').resolve(trimmed).toString();
+  }
+
   /// Derives ws:// or wss:// origin from the configured HTTP(S) base URL.
   String get wsOrigin {
     final uri = Uri.tryParse(normalizedBaseUrl);
     if (uri == null || uri.host.isEmpty) {
-      return 'ws://192.168.1.50:8000';
+      return 'ws://127.0.0.1:8000';
     }
     final scheme = uri.scheme == 'https' ? 'wss' : 'ws';
     final portPart = uri.hasPort ? ':${uri.port}' : '';

@@ -104,7 +104,12 @@ class DevicesController extends StateNotifier<DevicesState> {
 
   void _handleWsEvent(Map<String, dynamic> frame) {
     if (!mounted) return;
-    if (frame['type'] == 'device_status') {
+    final type = frame['type'];
+    if (type == '_ws_reconnected') {
+      initialize();
+      return;
+    }
+    if (type == 'device_status') {
       final deviceId = frame['device_id']?.toString();
       if (deviceId == null || deviceId.isEmpty) return;
       final idx = state.devices.indexWhere((d) => d.deviceId == deviceId);
@@ -113,10 +118,30 @@ class DevicesController extends StateNotifier<DevicesState> {
         final next = List<RobotDevice>.from(state.devices)..[idx] = updated;
         state = state.copyWith(devices: next);
       }
+    } else if (type == 'robot_state') {
+      final activeId = _ref.read(appPreferencesProvider).activeDeviceId;
+      if (activeId == null) return;
+      final idx = state.devices.indexWhere((d) => d.deviceId == activeId);
+      if (idx >= 0) {
+        final d = state.devices[idx];
+        final updated = d.copyWith(
+          currentMood:
+              frame['mood']?.toString().toUpperCase() ?? d.currentMood,
+          curiosity: frame['curiosity'] is bool
+              ? frame['curiosity'] as bool
+              : d.curiosity,
+        );
+        final next = List<RobotDevice>.from(state.devices)..[idx] = updated;
+        state = state.copyWith(devices: next);
+      }
     }
   }
 
   Future<void> initialize() async {
+    final activeId = _ref.read(appPreferencesProvider).activeDeviceId;
+    if (activeId != null && activeId.isNotEmpty) {
+      _ref.read(robotWsProvider.notifier).connect(activeId);
+    }
     await Future.wait([
       checkHealth(),
       refreshDevices(),

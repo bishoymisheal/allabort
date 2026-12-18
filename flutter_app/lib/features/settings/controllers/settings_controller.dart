@@ -59,12 +59,28 @@ class SettingsController extends StateNotifier<SettingsState> {
 
   void _handleWsEvent(Map<String, dynamic> frame) {
     if (!mounted) return;
-    if (frame['type'] == 'device_status' && state.device != null) {
+    final type = frame['type'];
+    if (type == '_ws_reconnected' && _loadedDeviceId != null) {
+      loadDevice(_loadedDeviceId);
+      return;
+    }
+    if (type == 'device_status' && state.device != null) {
       final frameId = frame['device_id']?.toString();
       if (frameId == state.device!.deviceId) {
         final merged = state.device!.mergeDeviceStatus(frame);
         state = state.copyWith(device: merged);
       }
+    } else if (type == 'robot_state' && state.device != null) {
+      final d = state.device!;
+      state = state.copyWith(
+        device: d.copyWith(
+          currentMood:
+              frame['mood']?.toString().toUpperCase() ?? d.currentMood,
+          curiosity: frame['curiosity'] is bool
+              ? frame['curiosity'] as bool
+              : d.curiosity,
+        ),
+      );
     }
   }
 
@@ -161,13 +177,25 @@ class SettingsController extends StateNotifier<SettingsState> {
     }
   }
 
-  Future<void> testVoice({
+  /// Dispatches `speak_text` with the chosen voice and returns any synthesized `audio_url`.
+  Future<String?> testVoice({
     required String deviceId,
     required String sampleText,
+    String? voice,
   }) async {
     state = state.copyWith(isTestingVoice: true);
     try {
-      await _repo.dispatchSpeakText(deviceId, sampleText);
+      final res = await _repo.dispatchSpeakText(
+        deviceId,
+        sampleText,
+        voice: voice,
+      );
+      final payload = res['payload'];
+      if (payload is Map && payload['audio_url'] != null) {
+        final rawUrl = payload['audio_url'].toString();
+        return _ref.read(appPreferencesProvider).resolveMediaUrl(rawUrl);
+      }
+      return null;
     } finally {
       if (mounted) {
         state = state.copyWith(isTestingVoice: false);

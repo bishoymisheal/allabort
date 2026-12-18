@@ -90,10 +90,19 @@ class RobotWebSocketNotifier extends StateNotifier<RobotWsState> {
         (raw) {
           if (!mounted || token != _sessionToken) return;
           if (state.status != WsConnectionStatus.connected) {
+            final wasReconnecting =
+                state.status == WsConnectionStatus.reconnecting ||
+                state.reconnectAttempts > 0;
             state = state.copyWith(
               status: WsConnectionStatus.connected,
               reconnectAttempts: 0,
             );
+            if (wasReconnecting) {
+              _eventsController.add({
+                'type': '_ws_reconnected',
+                'device_id': deviceId,
+              });
+            }
           }
           if (raw is String) {
             try {

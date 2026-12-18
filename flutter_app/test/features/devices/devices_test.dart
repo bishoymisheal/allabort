@@ -90,8 +90,9 @@ class FakeDeviceRepository implements DeviceRepository {
   @override
   Future<Map<String, dynamic>> dispatchSpeakText(
     String deviceId,
-    String text,
-  ) async {
+    String text, {
+    String? voice,
+  }) async {
     return {'status': 'pending', 'command_type': 'speak_text'};
   }
 }

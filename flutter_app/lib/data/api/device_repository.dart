@@ -28,8 +28,9 @@ abstract class DeviceRepository {
 
   Future<Map<String, dynamic>> dispatchSpeakText(
     String deviceId,
-    String text,
-  );
+    String text, {
+    String? voice,
+  });
 }
 
 class HttpDeviceRepository implements DeviceRepository {
@@ -119,14 +120,19 @@ class HttpDeviceRepository implements DeviceRepository {
   @override
   Future<Map<String, dynamic>> dispatchSpeakText(
     String deviceId,
-    String text,
-  ) async {
+    String text, {
+    String? voice,
+  }) async {
     try {
+      final payload = <String, dynamic>{'text': text};
+      if (voice != null && voice.trim().isNotEmpty) {
+        payload['voice'] = voice.trim();
+      }
       final res = await _dio.post<Map<String, dynamic>>(
         '/api/v1/devices/$deviceId/commands/',
         data: {
           'command_type': 'speak_text',
-          'payload': {'text': text},
+          'payload': payload,
         },
       );
       return res.data ?? const {};
