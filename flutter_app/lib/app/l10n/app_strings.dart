@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-/// Bilingual EN / AR (RTL) localization for ALLABORT FE1 (Devices & Settings).
+/// Bilingual EN / AR (RTL) localization for ALLABORT FE1, FE2, and FE4.
 class AppStrings {
   const AppStrings._(this.isArabic);
 
@@ -13,9 +13,13 @@ class AppStrings {
 
   static AppStrings fromLocaleCode(String code) => AppStrings._(code == 'ar');
 
-  // Brand
+  // Brand & Navigation
   String get appName => isArabic ? 'اللابورت' : 'ALLABORT';
   String get appSubtitle => isArabic ? 'مساعد الروبوت الذكي' : 'AI Companion Robot';
+  String get navDevices => isArabic ? 'الأجهزة' : 'Devices';
+  String get navChat => isArabic ? 'المحادثة' : 'Chat';
+  String get navCommands => isArabic ? 'الأوامر' : 'Commands';
+  String get navEvents => isArabic ? 'الأحداث' : 'Events';
 
   // Common
   String get cancel => isArabic ? 'إلغاء' : 'Cancel';
@@ -27,6 +31,7 @@ class AppStrings {
   String get reveal => isArabic ? 'إظهار' : 'Reveal';
   String get hide => isArabic ? 'إخفاء' : 'Hide';
   String get edit => isArabic ? 'تعديل' : 'Edit';
+  String get all => isArabic ? 'الكل' : 'All';
   String get online => isArabic ? 'متصل' : 'Online';
   String get offline => isArabic ? 'غير متصل' : 'Offline';
   String get wsLive => isArabic ? 'بث مباشر' : 'WS Live';
@@ -34,8 +39,10 @@ class AppStrings {
   String get wsOffline => isArabic ? 'WS مغلق' : 'WS Offline';
   String get settings => isArabic ? 'الإعدادات' : 'Settings';
   String get devices => isArabic ? 'الأجهزة' : 'Devices';
+  String get switchOrManageRobots =>
+      isArabic ? 'إدارة جميع الأجهزة...' : 'Manage all robots...';
 
-  // Devices Page (Page 01)
+  // Devices Page (Page 01 — FE1)
   String get yourRobots => isArabic ? 'روبوتاتك' : 'Your robots';
   String get manageAndConnect =>
       isArabic ? 'إدارة والاتصال بأحد الأجهزة' : 'Manage & connect to a device';
@@ -78,7 +85,7 @@ class AppStrings {
   String deviceDeleted(String id) =>
       isArabic ? 'تم حذف الجهاز $id' : 'Deleted device $id';
 
-  // Register Robot Sheet
+  // Register Robot Sheet (FE1)
   String get registerNewRobot =>
       isArabic ? 'تسجيل روبوت جديد' : 'Register new robot';
   String get createDeviceInBackend =>
@@ -107,7 +114,163 @@ class AppStrings {
   String get robotRegistered =>
       isArabic ? 'تم تسجيل الروبوت بنجاح' : 'Robot registered successfully';
 
-  // Settings Page (Page 06)
+  // Voice Chat Page (Page 03 — FE2)
+  String get voiceChatTitle => isArabic ? 'المحادثة الصوتية' : 'Voice chat';
+  String get voiceChatSubtitle => isArabic
+      ? 'سجل المحادثات مع الذكاء الاصطناعي وتشغيل الصوت'
+      : 'AI companion · conversation history';
+  String get filterVoiceAi => isArabic ? 'صوت / ذكاء اصطناعي' : 'Voice / AI';
+  String get filterRemoteTts => isArabic ? 'نطق مباشر' : 'Remote TTS';
+  String get clearAction => isArabic ? 'مسح' : 'Clear';
+  String get youLabel => isArabic ? 'أنت' : 'You';
+  String get allabortSpeakerLabel => isArabic ? 'اللابورت' : 'Allabort';
+  String get remoteTtsLabel => 'Remote TTS';
+  String get askAiMode => isArabic ? 'اسأل AI' : 'Ask AI';
+  String get speakOnlyMode => isArabic ? 'نطق فقط' : 'Speak only';
+  String get ttsModeTitle => isArabic ? 'وضع النطق المباشر (TTS)' : 'TTS mode';
+  String get ttsModeSubtitle => isArabic
+      ? 'نطق النص مباشرة بصوت الروبوت بدون استدعاء الذكاء الاصطناعي.'
+      : 'Speak text without generating an AI response.';
+  String get messageHintAskAi =>
+      isArabic ? 'اكتب رسالتك للروبوت...' : 'Message...';
+  String get messageHintSpeakOnly =>
+      isArabic ? 'اكتب النص لنطقه...' : 'Speak exact text...';
+  String get sendAction => isArabic ? 'إرسال' : 'Send';
+  String get speakAction => isArabic ? 'انطق' : 'Speak';
+  String get loadOlderMessages =>
+      isArabic ? 'تحميل رسائل أقدم' : 'Load older messages';
+  String get noMessagesTitle =>
+      isArabic ? 'لا توجد رسائل بعد' : 'No conversation history yet';
+  String get noMessagesBody => isArabic
+      ? 'أرسل سؤالاً للذكاء الاصطناعي أو جرّب وضع النطق المباشر لسماع صوت الروبوت.'
+      : 'Send an AI message or test Remote TTS to start chatting with your robot.';
+  String get clearChatTitle =>
+      isArabic ? 'مسح سجل المحادثة؟' : 'Clear conversation history?';
+  String get clearChatBody => isArabic
+      ? 'سيتم حذف جميع الرسائل وملفات الصوت (WAV) المحفوظة لهذا الروبوت نهائياً.'
+      : 'This deletes all saved messages and synthesized WAV audio files for this robot.';
+  String clearedChatToast(int deleted, int files) => isArabic
+      ? 'تم مسح $deleted رسالة و $files ملف صوتي'
+      : 'Cleared $deleted messages and $files audio files';
+  String pipelineStateTitle(String state) {
+    switch (state.toLowerCase()) {
+      case 'listening':
+        return isArabic ? 'اللابورت يستمع...' : 'Allabort is listening...';
+      case 'speaking':
+        return isArabic ? 'اللابورت يتحدث...' : 'Allabort is speaking...';
+      default:
+        return isArabic ? 'اللابورت يفكر...' : 'Allabort is thinking...';
+    }
+  }
+
+  // Commands Page (Page 04 — FE4)
+  String get commandsTitle => isArabic ? 'الأوامر' : 'Commands';
+  String get commandsSubtitle => isArabic
+      ? 'طابور الأوامر وسجل الاستجابة من الروبوت'
+      : 'Queue & command delivery history';
+  String get commandTypeFilterLabel =>
+      isArabic ? 'نوع الأمر' : 'Command type';
+  String get sendTestCommand =>
+      isArabic ? 'أمر تجريبي' : 'Test command';
+  String get noCommandsTitle =>
+      isArabic ? 'لا توجد أوامر مسجلة' : 'No commands in history';
+  String get noCommandsBody => isArabic
+      ? 'ستظهر هنا كل الأوامر المرسلة للروبوت مع حالة الاستلام (ACK) وزمن التنفيذ.'
+      : 'Commands dispatched to the robot will appear here with live ACK status and payloads.';
+  String get commandDetailsTitle =>
+      isArabic ? 'تفاصيل الأمر' : 'Command details';
+  String get createdLabel => isArabic ? 'وقت الإنشاء' : 'Created';
+  String get executedLabel => isArabic ? 'وقت التنفيذ' : 'Executed';
+  String get executionDeltaLabel =>
+      isArabic ? 'زمن التنفيذ' : 'Execution delta';
+  String get payloadLabel => 'Payload';
+  String get responseLabel => 'Response';
+  String get actionsLabel => isArabic ? 'الإجراءات' : 'Actions';
+  String get resendRetry => isArabic ? 'إعادة إرسال' : 'Retry';
+  String get debugOverrideLabel => isArabic
+      ? 'تشخيص (Debug): تغيير الحالة يدوياً'
+      : 'Debug: mark failed / ack';
+  String get debugMarkAck => isArabic ? 'Debug: تعيين ACK' : 'Debug: mark ACK';
+  String get debugMarkFailed =>
+      isArabic ? 'Debug: تعيين Failed' : 'Debug: mark Failed';
+  String get debugOverrideWarning => isArabic
+      ? 'هذا التعديل لأغراض التشخيص فقط ولا يعني استجابة حقيقية من الهاردوير.'
+      : 'Manual debug override for diagnostics only — not a physical hardware ACK.';
+  String get confirmRebootRetryTitle =>
+      isArabic ? 'إعادة إرسال أمر Reboot؟' : 'Resend hardware reboot?';
+  String get confirmRebootRetryBody => isArabic
+      ? 'سيؤدي هذا إلى إعادة تشغيل شريحة ESP32 إذا كانت متصلة.'
+      : 'This dispatches a physical reboot command to the ESP32 if online.';
+  String get deleteCommandTitle =>
+      isArabic ? 'حذف هذا الأمر؟' : 'Delete command?';
+  String get deleteCommandBody => isArabic
+      ? 'سيتم إلغاء/حذف سجل هذا الأمر من طابور السيرفر.'
+      : 'This removes the command record from the device queue.';
+  String get commandRetriedToast =>
+      isArabic ? 'تم إرسال أمر جديد بنفس البيانات' : 'Dispatched fresh retry command';
+
+  String commandStatusLabel(String status) {
+    switch (status.toLowerCase()) {
+      case 'pending':
+        return isArabic ? 'بانتظار الإرسال (PENDING)' : 'PENDING';
+      case 'sent':
+        return isArabic ? 'أُرسل (SENT)' : 'SENT';
+      case 'ack':
+        return isArabic ? 'مؤكّد (ACK)' : 'ACK';
+      case 'failed':
+        return isArabic ? 'فشل (FAILED)' : 'FAILED';
+      default:
+        return status.toUpperCase();
+    }
+  }
+
+  // Events Page (Page 05 — FE4)
+  String get eventsTitle => isArabic ? 'الأحداث' : 'Events';
+  String get eventsSubtitle => isArabic
+      ? 'البث الحي للتشخيص وسجل أحداث الروبوت'
+      : 'Live telemetry & diagnostics';
+  String get liveTailTitle => isArabic ? 'البث المباشر (Live tail)' : 'Live tail';
+  String get liveTailSubtitle =>
+      isArabic ? 'متابعة أحداث الروبوت لحظياً' : 'Streaming robot events';
+  String get noEventsTitle =>
+      isArabic ? 'لا توجد أحداث مسجلة' : 'No telemetry events';
+  String get noEventsBody => isArabic
+      ? 'ستظهر هنا أحداث اتصال الروبوت والمايكروفون ومراحل الذكاء الاصطناعي والأخطاء.'
+      : 'Robot connection lifecycle, mic triggers, AI stages, and errors appear here.';
+  String get logEventAction => isArabic ? 'تسجيل حدث' : 'Log event';
+  String get purgeLogsAction => isArabic ? 'تنظيف السجل' : 'Purge logs';
+  String get logCustomEventTitle =>
+      isArabic ? 'تسجيل حدث تشخيصي (QA)' : 'Log diagnostic event';
+  String get eventTypeLabel => isArabic ? 'نوع الحدث' : 'Event type';
+  String get eventMessageLabel => isArabic ? 'رسالة الحدث' : 'Message';
+  String get eventMessageHint =>
+      isArabic ? 'مثال: اختبار زر المايكروفون' : 'e.g. Manual QA diagnostic ping';
+  String get eventMetadataLabel =>
+      isArabic ? 'بيانات إضافية JSON (اختياري)' : 'Metadata JSON (optional)';
+  String get invalidJsonError =>
+      isArabic ? 'صيغة JSON غير صحيحة' : 'Enter a valid JSON object (e.g. {"test": true})';
+  String get debugBadge => 'DEBUG';
+  String get purgeEventLogsTitle =>
+      isArabic ? 'تنظيف سجل الأحداث' : 'Purge event logs';
+  String get purgeChooseScope =>
+      isArabic ? 'اختر نطاق الحذف المطلوب' : 'Choose the data to remove';
+  String get purgeAllTitle => isArabic ? 'مسح كل الأحداث' : 'Clear all events';
+  String get purgeAllSubtitle => isArabic
+      ? 'يحذف كامل سجل الأحداث لهذا الروبوت.'
+      : 'Removes history for this device.';
+  String get purgeByTypeTitle =>
+      isArabic ? 'حسب نوع الحدث المحدد' : 'Selected event type';
+  String get purgeOlderThanTitle => isArabic ? 'أقدم من تاريخ/وقت' : 'Older than';
+  String get purgeSelectDateTime =>
+      isArabic ? 'اختر التاريخ والوقت' : 'Pick cutoff date & time';
+  String get reviewAndConfirm =>
+      isArabic ? 'مراجعة وتأكيد الحذف' : 'Review & confirm';
+  String get confirmPurgeTitle =>
+      isArabic ? 'تأكيد حذف الأحداث؟' : 'Confirm event purge?';
+  String purgedEventsToast(int count) =>
+      isArabic ? 'تم حذف $count حدث من السجل' : 'Purged $count event records';
+
+  // Settings Page (Page 06 — FE1)
   String get robotSettingsTitle =>
       isArabic ? 'إعدادات الروبوت' : 'Robot settings';
   String get robotSettingsSubtitle => isArabic
